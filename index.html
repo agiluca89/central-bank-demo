@@ -206,6 +206,22 @@ body.game-started{background:#0b1524}
 .counter-chatter::after{content:'';position:absolute;left:var(--tail-x,50%);top:100%;border:6px solid transparent;border-top-color:#dceaf7;transform:translateX(-50%)}
 .speech.story-dialogue{pointer-events:auto;z-index:20;width:min(350px,88%);max-width:88%;max-height:85%;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain}
 .speech.story-dialogue[hidden]{display:none}
+/* Build 189: full-figure Jacopo dialogue. */
+.speech.story-dialogue.jacopo-dialogue{width:calc(100% - 12px);height:calc(100% - 12px);max-width:none;max-height:none;box-sizing:border-box;padding:8px;gap:6px;border-color:#59442d;background:rgba(39,29,23,.94);color:#fffdf5;backdrop-filter:blur(3px);z-index:24;font-size:clamp(11px,1.3vw,16px)}
+.speech.jacopo-dialogue::after{display:none}
+.speech.jacopo-dialogue>.speech-name{display:none}
+.speech.story-dialogue.jacopo-dialogue .npc-chat-log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1 1 0;min-height:0;max-height:none;overflow:hidden;padding:0 4px;scrollbar-gutter:auto}
+.jacopo-speaker{display:grid;grid-template-rows:minmax(38px,28%) minmax(0,1fr);justify-items:center;gap:10px;min-width:0;min-height:0}
+.jacopo-bubble{position:relative;align-self:end;width:fit-content;max-width:95%;min-width:40px;min-height:20px;box-sizing:border-box;padding:6px 10px;background:#fffdf5;color:#29241d;border:1px solid #6c5740;border-radius:10px;text-align:center;line-height:1.3}
+.jacopo-bubble::after{content:'';position:absolute;top:100%;left:50%;border:7px solid transparent;border-top-color:#fffdf5;transform:translateX(-50%)}
+.jacopo-bubble.from-player{background:#e5efdf}.jacopo-bubble.from-player::after{border-top-color:#e5efdf}
+.jacopo-bubble.empty{visibility:hidden}
+.jacopo-bubble-text{max-height:clamp(32px,9vh,110px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.jacopo-speaker img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;pointer-events:none}
+.speech.jacopo-dialogue .story-choices{flex:0 1 auto;min-height:0;max-height:35%;margin:0;padding:6px;background:#fffaf0;border:1px solid #b68b53;border-radius:8px;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));color:#332817}
+.speech.jacopo-dialogue .dialogue-context,.speech.jacopo-dialogue .dialogue-exhausted{grid-column:1/-1}
+
+
 .npc-chat-log{display:flex;flex-direction:column;gap:7px;min-height:36px;max-height:min(230px,35vh);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable;padding:5px 3px 6px}
 .npc-chat-message{position:static;transform:none;max-width:88%;padding:7px 9px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;flex-shrink:0;pointer-events:auto;filter:none}
 .npc-chat-message.npc{align-self:flex-start;background:#f1e4cc;border:1px solid #d5c7ac;color:#332817}
@@ -255,7 +271,7 @@ body.game-started{background:#0b1524}
 #demoCaptureLive{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .speech.gm-shortcut{pointer-events:auto;z-index:20}
 .safe-keys{pointer-events:all;cursor:pointer}.safe-keys:hover,.safe-keys:focus-visible{filter:drop-shadow(0 0 4px #ffe58a) drop-shadow(0 0 7px #ffda59)}
-</style><section id="intro" aria-label="Game main menu"><div class="intro-scene" id="introScene"><h1 class="intro-title">BANCA<br>CENTRALE</h1><img class="intro-player" src="assets/player-idle.webp" alt=""><img id="introArt" src="assets/start-screen.png" fetchpriority="high" alt="Banca Centrale game title screen" onload="(this.decode ? this.decode() : Promise.resolve()).then(()=>{this.parentElement.classList.remove('art-error');this.parentElement.classList.add('art-ready')},()=>{this.parentElement.classList.add('art-error')})" onerror="this.parentElement.classList.remove('art-ready');this.parentElement.classList.add('art-error')"><p id="introLoading" role="status">Loading Central Bank…</p><div class="player-name-box"><label for="playerName">Player name</label><input id="playerName" type="text" required maxlength="40" autocomplete="off" placeholder="Enter your name"></div><button id="startGame" type="button" aria-label="Start game" disabled>START</button></div></section><header><h1>Central Bank</h1><small id="floorIndicator">Ground floor · Build 184</small><button id="undoAction" type="button" hidden disabled style="margin-left:10px;padding:5px 12px;cursor:pointer">↶ Back (0)</button><button id="resetWholeGame" type="button" style="padding:5px 12px">Reset game</button></header><main class="game-layout"><section class="game-board"><div class="scene-fit"><div class="scene" id="scene"><img src="assets/banca.png?v=eb42e2ee" alt="Bank hall" onerror="this.style.visibility='hidden';document.getElementById('missing').hidden=false"><p id="missing" hidden style="position:absolute;top:40%;left:10%">Bank hall image is not available yet.</p></div><div class="scene upper-scene" id="upperScene" hidden aria-label="Upper floor"><img id="upperFloorImage" alt="Upper floor of Central Bank" draggable="false"><p id="upperFloorError" hidden role="status">Upper floor image is not available. You can return to the ground floor.</p></div></div><div class="floor-footer"><button id="returnGround" type="button" hidden>← Ground floor</button></div></section>
+</style><section id="intro" aria-label="Game main menu"><div class="intro-scene" id="introScene"><h1 class="intro-title">BANCA<br>CENTRALE</h1><img class="intro-player" src="assets/player-idle.webp" alt=""><img id="introArt" src="assets/start-screen.png" fetchpriority="high" alt="Banca Centrale game title screen" onload="(this.decode ? this.decode() : Promise.resolve()).then(()=>{this.parentElement.classList.remove('art-error');this.parentElement.classList.add('art-ready')},()=>{this.parentElement.classList.add('art-error')})" onerror="this.parentElement.classList.remove('art-ready');this.parentElement.classList.add('art-error')"><p id="introLoading" role="status">Loading Central Bank…</p><div class="player-name-box"><label for="playerName">Player name</label><input id="playerName" type="text" required maxlength="40" autocomplete="off" placeholder="Enter your name"></div><button id="startGame" type="button" aria-label="Start game" disabled>START</button></div></section><header><h1>Central Bank</h1><small id="floorIndicator">Ground floor · Build 189</small><button id="undoAction" type="button" hidden disabled style="margin-left:10px;padding:5px 12px;cursor:pointer">↶ Back (0)</button><button id="resetWholeGame" type="button" style="padding:5px 12px">Reset game</button></header><main class="game-layout"><section class="game-board"><div class="scene-fit"><div class="scene" id="scene"><img src="assets/banca.png?v=eb42e2ee" alt="Bank hall" onerror="this.style.visibility='hidden';document.getElementById('missing').hidden=false"><p id="missing" hidden style="position:absolute;top:40%;left:10%">Bank hall image is not available yet.</p></div><div class="scene upper-scene" id="upperScene" hidden aria-label="Upper floor"><img id="upperFloorImage" alt="Upper floor of Central Bank" draggable="false"><p id="upperFloorError" hidden role="status">Upper floor image is not available. You can return to the ground floor.</p></div></div><div class="floor-footer"><button id="returnGround" type="button" hidden>← Ground floor</button></div></section>
 <aside class="game-side" aria-label="Player equipment">
  <section class="game-panel" aria-label="Inventory">
   <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18M10 13v3h4v-3"/></svg>Inventory</h2>
@@ -343,6 +359,7 @@ function nextGuardLine(){
 }
 function positionSpeech(){
  if(speech.hidden||!activeAnchor)return;
+ if(speech.classList.contains('jacopo-dialogue')){speech.style.left='6px';speech.style.top='6px';return;}
  const w=scene.clientWidth,h=scene.clientHeight;
  const scale=Math.min(w/1670,h/942);
  const x=(w-1670*scale)/2+activeAnchor[0]*scale,y=(h-942*scale)/2+activeAnchor[1]*scale;
@@ -374,7 +391,7 @@ function closeDialogue(){
  if(returnToEntrance&&currentFloor==='ground'){stop();pos={x:1310,y:690};drawPlayer();positionOverlays();}
 }
 function showSpeech(name,line){
- speech.classList.remove('story-dialogue','gm-shortcut');
+ speech.classList.remove('story-dialogue','gm-shortcut','jacopo-dialogue');
  const character=characters[name];
  activeAnchor=character.anchor;
  speech.hidden=false;
@@ -450,6 +467,18 @@ function scrollNpcChat(log){log.scrollTop=log.scrollHeight;}
 function drawNpcChat(name,log){
  const entries=npcChatEntries(name);
  log.replaceChildren();
+ if(characters[name].id===8){
+  for(const [role,file,label] of [['npc','Jacopo.png','Jacopo'],['player','Giocatore.png','Player']]){
+   const card=document.createElement('div');card.className='jacopo-speaker';
+   const bubble=document.createElement('div');bubble.className='jacopo-bubble'+(role==='player'?' from-player':'');
+   const entry=[...entries].reverse().find(e=>e.role===role);
+   if(!entry)bubble.classList.add('empty');
+   const words=document.createElement('div');words.className='jacopo-bubble-text';words.textContent=entry?.text||'';bubble.append(words);bubble.setAttribute('aria-label',label+': '+words.textContent);
+   const portrait=document.createElement('img');portrait.src='assets/'+file;portrait.alt=label;portrait.draggable=false;
+   card.append(bubble,portrait);log.append(card);
+  }
+  return;
+ }
  for(const entry of entries){
   const bubble=document.createElement('div');bubble.className='npc-chat-message '+(entry.role==='player'?'from-player':'npc');bubble.textContent=entry.text;
   log.append(bubble);
@@ -755,6 +784,7 @@ function storyTalk(name,line,choices=[],exclusive=false,topic=''){
  showSpeech(name,'');
  speech.querySelector('span')?.remove();
  speech.classList.add('story-dialogue');
+ if(id===8)speech.classList.add('jacopo-dialogue');
  const log=document.createElement('div');log.className='npc-chat-log';log.dataset.npc=String(id);log.setAttribute('role','log');log.setAttribute('aria-label','Conversation history');
  speech.append(log);drawNpcChat(name,log);
  const panel=document.createElement('div');panel.className='story-choices';panel.setAttribute('aria-label','Choose what to say');
@@ -789,7 +819,7 @@ function storyTalk(name,line,choices=[],exclusive=false,topic=''){
    if(dialogueWasAsked(name,option))return;
    saveUndo();
    dialogueRemember(name,option);
-   if(!option[2]?.navigation)appendNpcChat(name,'player',label);
+   if(!option[2]?.navigation||id===8)appendNpcChat(name,'player',label);
    const currentTurn={name,reply:null};npcChatTurn=currentTurn;
    try{action();}finally{npcChatTurn=null;}
    if(currentTurn.reply&&!option[2]?.navigation)persistNpcTurn(name,label,currentTurn.reply.text).catch(()=>{});
@@ -1030,7 +1060,7 @@ function initDemoFinances(){
   saveUndo();
   storyQuest.walletCents-=cents;storyQuest.offerPaid=true;
   document.getElementById('demoAppointmentDialog').close();
-  storyQuest.appointment=true;renderDemoProgress();
+  storyQuest.appointment=true;consumeCounterTicket(3);storyQuest.ticket=null;storyQuest.called=false;storyQuest.serenaEligibleTicket=null;renderTotemAction();renderDemoProgress();
   const line='Your appointment with Mr. Carter is confirmed. You may go upstairs.';
   appendNpcChat('Teller 3','npc',line);storyTalk('Teller 3','',[],true);
  });
@@ -1134,7 +1164,7 @@ function interactWithCharacter(name,desc,fresh=false){
  if(id===1&&!storyQuest.served1){storyTalk(name,busy[id],[dialogueBranch(name,'I need to withdraw money.','Please select withdrawals at the machine: counter 2.',[]),dialogueBranch(name,'I need to make a deposit.','Please select deposits: counter 1.',[]),dialogueBranch(name,'I need an appointment.','Please select financial enquiries: counter 3.',[])]);return;}
  if(id===1){storyTalk(name,'Good morning. This counter handles deposits only.',scriptedTellerChoices(name).slice(0,1),true);return;}
  if(id===3){storyTalk(name,'Good morning. I am authorized to process withdrawals only. May I see your identity document, please?',scriptedTellerChoices(name),true);return;}
- if(id===5&&!storyQuest.appointment){talkJamie(name);return;}
+ if(id===5){talkJamie(name);return;}
  if(id===8){storyTalk(name,'Quid est veritas? What do you think knowledge really is?',null);return;}
  if(id===7&&storyQuest.distracted){storyTalk(name,'Excuse me, I am speaking with Riley Thompson at the moment.');return;}
  if(id!==16&&id!==14&&(storyQuest.dialogueOpening[id]||0)<2){
@@ -1159,12 +1189,12 @@ function formatStoryTicket(n){
  return prefix+String(n%1000).padStart(3,'0');
 }
 function issueStoryTicket(){
- if(storyQuest.ticket!==null)return false;
+ if(inventoryItems.some(x=>x.id==='special-ticket'||x.id==='ordinary-ticket'))return false;
  // Issue a ticket 5–10 numbers ahead of the live queue.
  const ticket=storyQuest.queueCurrent+5+Math.floor(Math.random()*6);
  saveUndo();
  if(!addInventoryItem({id:'special-ticket',ticketNumber:ticket,ticketCounter:3,name:'Queue ticket '+formatStoryTicket(ticket),icon:'🎟',description:'Wait for '+formatStoryTicket(ticket)+' at counter 3.'}))return false;
- storyQuest.ticket=ticket;storyQuest.serenaEligibleTicket=serenaPrerequisites()?ticket:null;storyQuest.called=false;renderDemoProgress();
+ storyQuest.ticket=ticket;storyQuest.serenaEligibleTicket=serenaPrerequisites()?ticket:null;storyQuest.called=false;storyQuest.served3=false;dialogueSessions.delete(5);dialoguePending.delete(5);dialoguePaused.delete(5);renderDemoProgress();
  renderTotemAction();
  return true;
 }
@@ -1175,7 +1205,7 @@ function issueOrdinaryTicket(counter){
  if(!Object.prototype.hasOwnProperty.call(ordinaryServices,counter))return false;
 
  if(inventoryItems.some(x=>x.id==='ordinary-ticket'||x.id==='special-ticket')){totemStatus.textContent='Use your current ticket first.';return true;}
- if(counter===3){if(storyQuest.appointment){totemStatus.textContent='Your appointment is already confirmed.';return true;}if(storyQuest.ticket!==null){storyQuest.ticket=null;storyQuest.called=false;}if(!issueStoryTicket()){totemStatus.textContent='Unable to print ticket. Check free inventory space.';return true;}storyQuest.departed3=true;storyQuest.served3=false;refreshDeparted();renderTotemAction();return true;}
+ if(counter===3){if(!issueStoryTicket()){totemStatus.textContent='Unable to print ticket. Check free inventory space.';return true;}storyQuest.departed3=true;storyQuest.served3=false;refreshDeparted();renderTotemAction();return true;}
  saveUndo();
  const previous=inventoryItems.findIndex(x=>x.id==='ordinary-ticket');
  const number=storyQuest.queueCurrent+5+Math.floor(Math.random()*6);
@@ -1197,9 +1227,9 @@ function markOrdinaryTicketCalled(ticket){
  return active.counter;
 }
 function expireStoryTicket(){
- if(storyQuest.ticket===null||storyQuest.appointment||storyQuest.served3)return;
+ if(storyQuest.ticket===null||!inventoryItems.some(x=>x.id==='special-ticket'))return;
  const missed=formatStoryTicket(storyQuest.ticket);
- storyQuest.ticket=null;storyQuest.called=false;
+ storyQuest.ticket=null;storyQuest.called=false;storyQuest.serenaEligibleTicket=null;storyQuest.served3=false;
  const i=inventoryItems.findIndex(item=>item.id==='special-ticket');
  if(i>=0){inventoryItems.splice(i,1);renderInventory();}
  document.getElementById('inventoryNote').textContent='Missed '+missed+'. Return to the ticket machine for a new ticket.';
@@ -1899,7 +1929,7 @@ function changeFloor(floor){
  scene.hidden=upstairs;
  upperScene.hidden=!upstairs;
  returnGround.hidden=!upstairs;
- floorIndicator.textContent=(inOffice?officeName:upstairs?'Upper floor':'Ground floor')+' · Build 184';
+ floorIndicator.textContent=(inOffice?officeName:upstairs?'Upper floor':'Ground floor')+' · Build 189';
  if(upstairs){upperScene.setAttribute('tabindex','-1');upperScene.focus({preventScroll:true});}
  else{positionOverlays();scene.focus({preventScroll:true});}
 }
@@ -2773,6 +2803,7 @@ initDemoFinances();
  <g transform="translate(535 41) skewY(-8)" pointer-events="none"><rect x="-5" y="-20" width="79" height="63" fill="#101820"/>
  <text x="33" y="-7" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="10" font-weight="bold">LAST CALLS</text>
  <g fill="#ffe000" font-family="Arial,sans-serif" font-size="12" font-weight="bold"><text id="localNext1" y="9">A001 → 2</text><text id="localNext2" y="23">—</text><text id="localNext3" y="37">—</text></g></g>
+ <g id="localQueueHint" transform="translate(216 230)" pointer-events="none" aria-hidden="true"><path d="M-19 -10 H19 Q23 -10 23 -6 V6 Q23 10 19 10 H14 L23 20 L5 10 H-19 Q-23 10 -23 6 V-6 Q-23 -10 -19 -10 Z" fill="#fffdf5" stroke="#262626" stroke-width="1" stroke-linejoin="round"/><text x="0" y="3.5" text-anchor="middle" fill="#222222" font-family="Arial,sans-serif" font-size="10" font-weight="bold">Press</text></g>
  <g id="localQueueButton" transform="translate(239 257)" role="button" tabindex="0" aria-label="Call next ticket" style="pointer-events:all;cursor:pointer"><title>Call next ticket</title><path d="M-15 0 L0 -8 L17 -2 L17 5 L2 13 L-15 7Z" fill="#36393c" stroke="#18191a" stroke-width="1.5"/><ellipse cx="1" cy="1" rx="10" ry="6" fill="#92231e" stroke="#44130e"/><ellipse cx="1" cy="-2" rx="10" ry="5" fill="#e94a35" stroke="#641d17"/><path d="M-4 -4 Q1 -7 5 -4" stroke="#ffb69e" stroke-width="1.3" fill="none"/><rect x="-19" y="-13" width="39" height="29" fill="transparent"/></g>`;
  scene.append(svg);
  const q=id=>svg.querySelector('#'+id);
