@@ -206,12 +206,13 @@ body.game-started{background:#0b1524}
 .counter-chatter::after{content:'';position:absolute;left:var(--tail-x,50%);top:100%;border:6px solid transparent;border-top-color:#dceaf7;transform:translateX(-50%)}
 .speech.story-dialogue{pointer-events:auto;z-index:20;width:min(350px,88%);max-width:88%;max-height:85%;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain}
 .speech.story-dialogue[hidden]{display:none}
-/* Build 189: full-figure Jacopo dialogue. */
-.speech.story-dialogue.jacopo-dialogue{width:calc(100% - 12px);height:calc(100% - 12px);max-width:none;max-height:none;box-sizing:border-box;padding:8px;gap:6px;border-color:#59442d;background:rgba(39,29,23,.94);color:#fffdf5;backdrop-filter:blur(3px);z-index:24;font-size:clamp(11px,1.3vw,16px)}
+/* Build 191: shared full-figure dialogue for five characters on blurred bank artwork. */
+.speech.story-dialogue.jacopo-dialogue{width:calc(100% - 12px);height:calc(100% - 12px);max-width:none;max-height:none;box-sizing:border-box;padding:8px;gap:6px;border-color:#59442d;background:rgba(39,29,23,.18);color:#fffdf5;backdrop-filter:blur(9px);isolation:isolate;z-index:24;font-size:clamp(11px,1.3vw,16px)}
+.speech.jacopo-dialogue::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(39,29,23,.12),rgba(39,29,23,.22)),url('assets/banca.png?v=eb42e2ee') center/cover no-repeat;filter:blur(7px);pointer-events:none;border-radius:inherit}
 .speech.jacopo-dialogue::after{display:none}
 .speech.jacopo-dialogue>.speech-name{display:none}
-.speech.story-dialogue.jacopo-dialogue .npc-chat-log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1 1 0;min-height:0;max-height:none;overflow:hidden;padding:0 4px;scrollbar-gutter:auto}
-.jacopo-speaker{display:grid;grid-template-rows:minmax(38px,28%) minmax(0,1fr);justify-items:center;gap:10px;min-width:0;min-height:0}
+.speech.story-dialogue.jacopo-dialogue .npc-chat-log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;flex:1 1 0;min-height:0;max-height:none;overflow:hidden;padding:0 4px;scrollbar-gutter:auto;width:min(78%,100%);align-self:center}
+.jacopo-speaker{display:grid;grid-template-rows:minmax(38px,15%) minmax(0,1fr);justify-items:center;gap:5px;min-width:0;min-height:0}
 .jacopo-bubble{position:relative;align-self:end;width:fit-content;max-width:95%;min-width:40px;min-height:20px;box-sizing:border-box;padding:6px 10px;background:#fffdf5;color:#29241d;border:1px solid #6c5740;border-radius:10px;text-align:center;line-height:1.3}
 .jacopo-bubble::after{content:'';position:absolute;top:100%;left:50%;border:7px solid transparent;border-top-color:#fffdf5;transform:translateX(-50%)}
 .jacopo-bubble.from-player{background:#e5efdf}.jacopo-bubble.from-player::after{border-top-color:#e5efdf}
@@ -271,7 +272,7 @@ body.game-started{background:#0b1524}
 #demoCaptureLive{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .speech.gm-shortcut{pointer-events:auto;z-index:20}
 .safe-keys{pointer-events:all;cursor:pointer}.safe-keys:hover,.safe-keys:focus-visible{filter:drop-shadow(0 0 4px #ffe58a) drop-shadow(0 0 7px #ffda59)}
-</style><section id="intro" aria-label="Game main menu"><div class="intro-scene" id="introScene"><h1 class="intro-title">BANCA<br>CENTRALE</h1><img class="intro-player" src="assets/player-idle.webp" alt=""><img id="introArt" src="assets/start-screen.png" fetchpriority="high" alt="Banca Centrale game title screen" onload="(this.decode ? this.decode() : Promise.resolve()).then(()=>{this.parentElement.classList.remove('art-error');this.parentElement.classList.add('art-ready')},()=>{this.parentElement.classList.add('art-error')})" onerror="this.parentElement.classList.remove('art-ready');this.parentElement.classList.add('art-error')"><p id="introLoading" role="status">Loading Central Bank…</p><div class="player-name-box"><label for="playerName">Player name</label><input id="playerName" type="text" required maxlength="40" autocomplete="off" placeholder="Enter your name"></div><button id="startGame" type="button" aria-label="Start game" disabled>START</button></div></section><header><h1>Central Bank</h1><small id="floorIndicator">Ground floor · Build 189</small><button id="undoAction" type="button" hidden disabled style="margin-left:10px;padding:5px 12px;cursor:pointer">↶ Back (0)</button><button id="resetWholeGame" type="button" style="padding:5px 12px">Reset game</button></header><main class="game-layout"><section class="game-board"><div class="scene-fit"><div class="scene" id="scene"><img src="assets/banca.png?v=eb42e2ee" alt="Bank hall" onerror="this.style.visibility='hidden';document.getElementById('missing').hidden=false"><p id="missing" hidden style="position:absolute;top:40%;left:10%">Bank hall image is not available yet.</p></div><div class="scene upper-scene" id="upperScene" hidden aria-label="Upper floor"><img id="upperFloorImage" alt="Upper floor of Central Bank" draggable="false"><p id="upperFloorError" hidden role="status">Upper floor image is not available. You can return to the ground floor.</p></div></div><div class="floor-footer"><button id="returnGround" type="button" hidden>← Ground floor</button></div></section>
+</style><section id="intro" aria-label="Game main menu"><div class="intro-scene" id="introScene"><h1 class="intro-title">BANCA<br>CENTRALE</h1><img class="intro-player" src="assets/player-idle.webp" alt=""><img id="introArt" src="assets/start-screen.png" fetchpriority="high" alt="Banca Centrale game title screen" onload="(this.decode ? this.decode() : Promise.resolve()).then(()=>{this.parentElement.classList.remove('art-error');this.parentElement.classList.add('art-ready')},()=>{this.parentElement.classList.add('art-error')})" onerror="this.parentElement.classList.remove('art-ready');this.parentElement.classList.add('art-error')"><p id="introLoading" role="status">Loading Central Bank…</p><div class="player-name-box"><label for="playerName">Player name</label><input id="playerName" type="text" required maxlength="40" autocomplete="off" placeholder="Enter your name"></div><button id="startGame" type="button" aria-label="Start game" disabled>START</button></div></section><header><h1>Central Bank</h1><small id="floorIndicator">Ground floor · Build 191</small><button id="undoAction" type="button" hidden disabled style="margin-left:10px;padding:5px 12px;cursor:pointer">↶ Back (0)</button><button id="resetWholeGame" type="button" style="padding:5px 12px">Reset game</button></header><main class="game-layout"><section class="game-board"><div class="scene-fit"><div class="scene" id="scene"><img src="assets/banca.png?v=eb42e2ee" alt="Bank hall" onerror="this.style.visibility='hidden';document.getElementById('missing').hidden=false"><p id="missing" hidden style="position:absolute;top:40%;left:10%">Bank hall image is not available yet.</p></div><div class="scene upper-scene" id="upperScene" hidden aria-label="Upper floor"><img id="upperFloorImage" alt="Upper floor of Central Bank" draggable="false"><p id="upperFloorError" hidden role="status">Upper floor image is not available. You can return to the ground floor.</p></div></div><div class="floor-footer"><button id="returnGround" type="button" hidden>← Ground floor</button></div></section>
 <aside class="game-side" aria-label="Player equipment">
  <section class="game-panel" aria-label="Inventory">
   <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18M10 13v3h4v-3"/></svg>Inventory</h2>
@@ -456,6 +457,7 @@ function storyChoiceIndex(message,choices){
 }
 // Build 058: translate dialogue, not the game interface or quest rules.
 async function translateNpcText(text){return text;}
+const dialoguePortraits=Object.freeze({8:'Jacopo.png',9:'Federico.png',14:'Morgan.png',15:'Andrea.png',16:'Riley (2).png'});
 const npcChatLogs=new Map(),npcChatLoads=new Map(),npcChatPending=new Set();
 let npcChatTurn=null;
 function npcChatEntries(name){
@@ -467,8 +469,8 @@ function scrollNpcChat(log){log.scrollTop=log.scrollHeight;}
 function drawNpcChat(name,log){
  const entries=npcChatEntries(name);
  log.replaceChildren();
- if(characters[name].id===8){
-  for(const [role,file,label] of [['npc','Jacopo.png','Jacopo'],['player','Giocatore.png','Player']]){
+ if(dialoguePortraits[characters[name].id]){
+  for(const [role,file,label] of [['npc',dialoguePortraits[characters[name].id],characters[name].name],['player','Giocatore.png','Player']]){
    const card=document.createElement('div');card.className='jacopo-speaker';
    const bubble=document.createElement('div');bubble.className='jacopo-bubble'+(role==='player'?' from-player':'');
    const entry=[...entries].reverse().find(e=>e.role===role);
@@ -784,7 +786,7 @@ function storyTalk(name,line,choices=[],exclusive=false,topic=''){
  showSpeech(name,'');
  speech.querySelector('span')?.remove();
  speech.classList.add('story-dialogue');
- if(id===8)speech.classList.add('jacopo-dialogue');
+ if(dialoguePortraits[id])speech.classList.add('jacopo-dialogue');
  const log=document.createElement('div');log.className='npc-chat-log';log.dataset.npc=String(id);log.setAttribute('role','log');log.setAttribute('aria-label','Conversation history');
  speech.append(log);drawNpcChat(name,log);
  const panel=document.createElement('div');panel.className='story-choices';panel.setAttribute('aria-label','Choose what to say');
@@ -819,7 +821,7 @@ function storyTalk(name,line,choices=[],exclusive=false,topic=''){
    if(dialogueWasAsked(name,option))return;
    saveUndo();
    dialogueRemember(name,option);
-   if(!option[2]?.navigation||id===8)appendNpcChat(name,'player',label);
+   if(!option[2]?.navigation||dialoguePortraits[id])appendNpcChat(name,'player',label);
    const currentTurn={name,reply:null};npcChatTurn=currentTurn;
    try{action();}finally{npcChatTurn=null;}
    if(currentTurn.reply&&!option[2]?.navigation)persistNpcTurn(name,label,currentTurn.reply.text).catch(()=>{});
@@ -1929,7 +1931,7 @@ function changeFloor(floor){
  scene.hidden=upstairs;
  upperScene.hidden=!upstairs;
  returnGround.hidden=!upstairs;
- floorIndicator.textContent=(inOffice?officeName:upstairs?'Upper floor':'Ground floor')+' · Build 189';
+ floorIndicator.textContent=(inOffice?officeName:upstairs?'Upper floor':'Ground floor')+' · Build 191';
  if(upstairs){upperScene.setAttribute('tabindex','-1');upperScene.focus({preventScroll:true});}
  else{positionOverlays();scene.focus({preventScroll:true});}
 }
